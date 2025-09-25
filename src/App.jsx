@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import bg1 from "./assets/bgws.png"
 
 // Main App component for the entire landing page and chatbot
 const App = () => {
@@ -14,6 +15,8 @@ const App = () => {
     ["services", "We offer a variety of services including web design, mobile app development, and consulting."],
     ["about", "We are a technology company dedicated to creating innovative solutions."],
     ["help", "How can I help you? Try asking about our hours, services, or contact information."],
+    ["name", "My name is Alexa."],
+    ["doing", "I am Just assist to you."],
   ]);
 
   // Sets the initial welcome message when the chat opens
@@ -65,17 +68,18 @@ const App = () => {
         
         body {
           font-family: 'Poppins', sans-serif;
-          background: #e30f0fff;
-          color: #fff;
+          color: #000000ff;
           margin: 0;
           padding: 0;
           overflow-x: hidden;
+          background:#f8f8f8;
+          background-image: url(${bg1});
+          background-position: right;
+          background-repeat: no-repeat !important;
         }
 
         .app-container {
           min-height: 100vh;
-          background-color: #160c0cff;
-          background-image: radial-gradient(at 0% 0%, #1a2233 0, transparent 50%), radial-gradient(at 100% 100%, #1a2233 0, transparent 50%);
           background-size: cover;
           background-position: center;
           background-repeat: no-repeat;
@@ -87,7 +91,7 @@ const App = () => {
           justify-content: space-between;
           align-items: center;
           padding: 1rem 4rem;
-          background-color: rgba(12, 15, 22, 0.5);
+          background-color: #ff5722;
           backdrop-filter: blur(10px);
           position: sticky;
           top: 0;
@@ -127,7 +131,7 @@ const App = () => {
         }
 
         .hero-section .text-content .introducing {
-          color: #a0aec0;
+          color: #000000ff;
           font-size: 1.25rem;
           font-weight: 500;
           margin-bottom: 0.5rem;
@@ -140,35 +144,36 @@ const App = () => {
           line-height: 1.2;
         }
 
-/* Gradient + Fade-in + Slide-up animation */
-.hero-section .text-content h1 span {
-  display: inline-block;
-  background: linear-gradient(270deg, #6366f1, #3b82f6, #6366f1);
-  background-size: 600% 600%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  
-  /* Animation properties */
-  animation: gradientSlide 5s ease infinite, fadeUp 1.5s ease forwards;
-  opacity: 0; /* initial state for fade-in */
-  transform: translateY(20px); /* initial position for slide-up */
-}
+        /* Gradient + Fade-in + Slide-up animation */
+        .hero-section .text-content h1 span {
+          display: inline-block;
+          background: linear-gradient(270deg, #ff5722, #ff5722, #ff5722);
+          background-size: 600% 600%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          
+          /* Animation properties */
+          animation: gradientSlide 5s ease infinite, fadeUp 1.5s ease forwards;
+          opacity: 0; /* initial state for fade-in */
+          transform: translateY(20px); /* initial position for slide-up */
+        }
 
-/* Gradient moving animation */
-@keyframes gradientSlide {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
 
-/* Fade-in + slide-up animation */
-@keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
+        /* Gradient moving animation */
+        @keyframes gradientSlide {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        /* Fade-in + slide-up animation */
+        @keyframes fadeUp {
+          0% { opacity: 0; transform: translateY(20px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
 
         .hero-section .text-content h1 span {
-          background: linear-gradient(to right, #6366f1, #3b82f6);
+          background: linear-gradient(to right, #ff5722, #ff5722);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -176,10 +181,11 @@ const App = () => {
 
         .hero-section .text-content p {
           font-size: 1rem;
-          color: #a0aec0;
+          color: #000000ff;
           margin-bottom: 1.5rem;
         }
-
+        
+        /* New button styling */
         .hero-section .cta-buttons {
           display: flex;
           gap: 1rem;
@@ -196,14 +202,12 @@ const App = () => {
         }
 
         .hero-section .cta-buttons .btn.primary {
-          background: linear-gradient(to right, #6366f1, #3b82f6);
+          background: linear-gradient(to right, #ff5722, #ff5722);
           color: white;
-          box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.3);
         }
 
         .hero-section .cta-buttons .btn.primary:hover {
           transform: translateY(-2px);
-          box-shadow: 0 6px 20px 0 rgba(99, 102, 241, 0.4);
         }
 
         .hero-section .cta-buttons .btn.secondary {
@@ -249,7 +253,7 @@ const App = () => {
           bottom: 1.5rem;
           right: 1.5rem; /* Changed from left */
           padding: 1rem;
-          background-image: linear-gradient(to right, #6366f1, #3b82f6);
+          background-image: linear-gradient(to right, #ff5722, #ff5722);
           color: white;
           border-radius: 9999px;
           box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -261,6 +265,9 @@ const App = () => {
         .chat-button:hover {
           transform: scale(1.1);
         }
+          .nav-logo{
+          color:white!important;
+          }
         
         .chat-container {
           position: fixed;
@@ -279,7 +286,7 @@ const App = () => {
         }
 
         .chat-header {
-          background: linear-gradient(to right, #6366f1, #3b82f6);
+          background: linear-gradient(to right, #ff5722, #ff5722);
           color: white;
           padding: 1rem;
           display: flex;
@@ -348,7 +355,7 @@ const App = () => {
           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
         }
         .message-bubble.user-message {
-          background-color: #6366f1;
+          background-color: #ff5722;
           color: white;
           border-bottom-right-radius: 0;
         }
@@ -382,11 +389,11 @@ const App = () => {
         }
         .chat-input-form input:focus {
           outline: none;
-          box-shadow: 0 0 0 2px #6366f1;
+          box-shadow: 0 0 0 2px #ff5722;
         }
 
         .chat-input-form button {
-          background: linear-gradient(to right, #6366f1, #3b82f6);
+          background: linear-gradient(to right, #ff5722, #ff5722);
           color: white;
           border-radius: 9999px;
           padding: 0.75rem;
@@ -395,7 +402,7 @@ const App = () => {
           transition: all 0.3s ease;
         }
         .chat-input-form button:hover {
-          background-image: linear-gradient(to right, #4f46e5, #2563eb);
+          background-image: linear-gradient(to right, #ff5722, #ff5722);
         }
         .chat-input-form button:active {
           transform: scale(0.95);
@@ -450,8 +457,8 @@ const App = () => {
       
       {/* Navigation Bar */}
       <nav className="navbar">
-        <div className="logo">
-          QUA<span style={{ marginLeft: '0.25rem', color: '#6366f1' }}>IT TEAM</span>
+        <div className="logo nav-logo">
+          QUA<span style={{ marginLeft: '0.25rem', color: '#ffffffff' }}>IT TEAM</span>
         </div>
       </nav>
 
@@ -461,16 +468,23 @@ const App = () => {
           <p className="introducing">Introducing</p>
           <h1>Smart Assistant<br/> <span>24*7 Support AI Technology</span></h1>
           <p>
-            Interact with our intelligent chatbot to get instant answers, support, and guidance anytime. Our AI-powered assistant helps you solve queries, navigate services, and provides a seamless user experience—fast, reliable, and available round the clock..
+            Interact with our intelligent chatbot to get instant answers, support, and guidance anytime. Our AI-powered assistant helps you solve queries, navigate services, and provides a seamless user experience—fast, reliable, and available round the clock.
           </p>
-      
+          <div className="cta-buttons">
+            <button
+              onClick={() => setIsChatOpen(!isChatOpen)}
+              className="btn primary"
+            >
+              {isChatOpen ? "Close Chat" : "Open Chatbot"}
+            </button>
+          </div>
         </div>
         <div className="chatbot-image">
            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}>
               <defs>
                 <linearGradient id="spline-bot-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style={{stopColor:'#6366f1',stopOpacity:1}} />
-                  <stop offset="100%" style={{stopColor:'#3b82f6',stopOpacity:1}} />
+                  <stop offset="0%" style={{stopColor:'#ff5722',stopOpacity:1}} />
+                  {/* <stop offset="100%" style={{stopColor:'#3b82f6',stopOpacity:1}} /> */}
                 </linearGradient>
                 <filter id="glow">
                   <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"></feGaussianBlur>
@@ -491,8 +505,6 @@ const App = () => {
         </div>
       </section>
 
-
-
       {/* Chatbot Button */}
       <button
         onClick={() => setIsChatOpen(!isChatOpen)}
@@ -505,7 +517,7 @@ const App = () => {
           </svg>
         ) : (
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-bot">
-              <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+            <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
           </svg>
         )}
       </button>
@@ -557,9 +569,9 @@ const App = () => {
                 placeholder="Type your question..."
               />
               <button type="submit">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zM12 19v-8" />
-                </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="black" viewBox="0 0 24 24" strokeWidth={1} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
               </button>
             </div>
           </form>
